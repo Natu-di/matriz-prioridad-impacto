@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matriz de Prioridad × Impacto — Board estratégico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- ============================================================
+         HEADER
+         ============================================================ -->
+    <header class="page-header">
+      <div class="header-top">
+        <img src="assets/logo.png" alt="Logo" class="logo" />
+        <span class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Iniciativas de Producto · Live priorización
+        </span>
+      </div>
+      <h1 class="page-title">
+        Mapa de <span class="title-accent">Oportunidades Estratégicas</span>
+      </h1>
+      <p class="page-subtitle">
+        Prioridad de Producto × Impacto esperado en el negocio
+      </p>
+      <p class="page-bajada">
+        Visualizamos las iniciativas según su prioridad estratégica y el impacto esperado en el negocio.
+      </p>
+    </header>
+
+    <!-- ============================================================
+         BOARD DE INICIATIVAS
+         ============================================================ -->
+    <section class="board-section">
+      <div class="board-heading">
+        <h2 class="board-title">Board de iniciativas</h2>
+        <p class="board-subtitle">Hacé click en una card para ver el detalle</p>
+      </div>
+
+      <div class="scatter-canvas" role="region" aria-label="Scatter plot de iniciativas">
+        <div class="scatter-stage">
+
+          <!-- Label eje Y rotado -->
+          <div class="scatter-y-label-wrap" aria-hidden="true">
+            <span class="scatter-y-label">IMPACTO EN EL NEGOCIO</span>
+          </div>
+
+          <!-- Marcas eje Y -->
+          <div class="scatter-y-ticks" aria-hidden="true">
+            <div class="tick tick-high">
+              <span class="tick-level">Alto</span>
+              <span class="tick-detail">&gt; 20%</span>
+            </div>
+            <div class="tick tick-mid">
+              <span class="tick-level">Medio</span>
+              <span class="tick-detail">10% - 20%</span>
+            </div>
+            <div class="tick tick-low">
+              <span class="tick-level">Bajo</span>
+              <span class="tick-detail">&lt; 10%</span>
+            </div>
+          </div>
+
+          <!-- Área del plot -->
+          <div class="scatter-plot" id="scatter-plot">
+            <!-- Líneas divisorias de cuadrantes -->
+            <div class="divider divider-v" aria-hidden="true"></div>
+            <div class="divider divider-h" aria-hidden="true"></div>
+
+            <!-- Etiquetas de cuadrantes -->
+            <div class="quad quad-tl" aria-hidden="true">
+              <span class="quad-title">OPORTUNIDADES SUBPRIORIZADAS</span>
+              <span class="quad-sub">Alto impacto, baja prioridad actual</span>
+            </div>
+            <div class="quad quad-tr" aria-hidden="true">
+              <span class="quad-title">IMPULSORES ESTRATÉGICOS</span>
+              <span class="quad-sub">Alto impacto, alta prioridad</span>
+            </div>
+            <div class="quad quad-bl" aria-hidden="true">
+              <span class="quad-title">BAJO APALANCAMIENTO</span>
+              <span class="quad-sub">Bajo impacto, baja prioridad</span>
+            </div>
+            <div class="quad quad-br" aria-hidden="true">
+              <span class="quad-title">PRIORIDADES TÁCTICAS</span>
+              <span class="quad-sub">Impacto moderado, alta prioridad</span>
+            </div>
+
+            <!-- Cards posicionadas en absoluto -->
+            <div class="scatter-cards" id="scatter-cards"></div>
+          </div>
+
+          <!-- Marcas eje X -->
+          <div class="scatter-x-ticks" aria-hidden="true">
+            <span class="x-tick x-baja">Baja</span>
+            <span class="x-tick x-media">Media</span>
+            <span class="x-tick x-alta">Alta</span>
+          </div>
+
+          <!-- Label eje X -->
+          <div class="scatter-x-label" aria-hidden="true">PRIORIDAD ESTRATÉGICA</div>
+        </div>
+      </div>
+
+      <p class="scatter-hint" aria-hidden="true">Deslizá para explorar →</p>
+    </section>
+
+    <footer class="page-footer">
+      <span>ESC para cerrar el panel · Click fuera del panel también lo cierra</span>
+    </footer>
+  </div>
+
+  <!-- ============================================================
+       DRAWER (Side panel)
+       ============================================================ -->
+  <div class="drawer-overlay" id="drawer-overlay" hidden></div>
+
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-inner">
+      <button class="drawer-close" id="drawer-close" aria-label="Cerrar panel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <h2 class="drawer-title" id="drawer-title">Nombre de la iniciativa</h2>
+      <p class="drawer-description" id="drawer-description"></p>
+
+      <!-- Sección: Detalle del impacto -->
+      <section class="drawer-section">
+        <header class="section-header">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span>DETALLE DEL IMPACTO</span>
+        </header>
+        <ul class="kpi-list" id="drawer-kpis"></ul>
+      </section>
+
+      <!-- Sección: Tags de impacto -->
+      <section class="drawer-section">
+        <header class="section-header">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+          <span>TAGS DE IMPACTO</span>
+        </header>
+        <div class="tags-row" id="drawer-tags"></div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Tooltip -->
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
